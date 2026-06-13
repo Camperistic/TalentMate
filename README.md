@@ -12,7 +12,7 @@ TalentMate detects your class and gives you a one-click library of recommended *
 
 ## Features
 
-- **57 hand-checked builds** — 6–7 per class across all nine TBC classes, covering raid DPS / tank / healer, Heroic dungeons, arena, battlegrounds, and leveling. Every endgame build totals exactly 61 points.
+- **57 validated builds** — 6–7 per class across all nine TBC classes, covering raid DPS / tank / healer, Heroic dungeons, arena, battlegrounds, and leveling. Every build is checked against authoritative TBC 2.4.3 talent data: tier-legal (no stranded points), within max-ranks, and exactly 61 points.
 - **Spends the points for you.** Pick a build and confirm; TalentMate places each point in a legal order and stops cleanly if anything's off.
 - **Guided leveling.** Each class has a level-by-level leveling build. Run it again after every ding and it places exactly the points you've earned so far, in the optimal order.
 - **Level-aware & dual-spec-aware.** Works before level 40 (single spec) and after (dual spec) — it always targets the talent group you currently have open.
@@ -52,6 +52,10 @@ You can also click the **TalentMate** button on the talent frame to open the set
 
 > **Note:** TalentMate only spends *unspent* talent points. To switch from a fully-spent spec to a different one, reset your talents at a class trainer first (this costs gold), then apply the new build. Talent changes are not reversible without a trainer reset, so apply is always gated behind a confirmation prompt. English client only (it matches talents by name and will warn on any it can't find).
 
+## Privacy & analytics
+
+TalentMate ships the optional [Wago Analytics](https://addons.wago.io/docs/analytics) shim. It only does anything if you have the **Wago App** installed and have opted into analytics there — in which case it reports **anonymous, aggregate** counts (e.g. which class/spec gets applied, how often). It never collects personal data, and with no Wago App every analytics call is a no-op. If you installed via this repo (not the Wago App), nothing is reported at all.
+
 ## Compatibility
 
 - **Game:** Burning Crusade Classic 2.5.x (Interface `20505`).
@@ -59,4 +63,4 @@ You can also click the **TalentMate** button on the talent frame to open the set
 
 ## License
 
-Released to the public for personal use. Author: **Camperistic**.
+Released to the public for personal use. Author: **Camperistic**. Embeds Wago's `WagoAnalyticsShim` (AGPL-3.0) and the public-domain `LibStub`.
