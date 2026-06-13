@@ -1,0 +1,30 @@
+name: Package and release
+
+# Runs when you push a tag (creating a GitHub Release creates an annotated tag,
+# which is what the packager needs). The tag name becomes the release version.
+on:
+  push:
+    tags:
+      - '**'
+
+permissions:
+  contents: write   # let the packager publish the GitHub release asset
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    env:
+      # Add WAGO_API_TOKEN to the repo: Settings -> Secrets and variables ->
+      # Actions -> New repository secret. GITHUB_TOKEN is provided automatically.
+      WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - name: Clone project
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history so the packager can build a changelog
+
+      - name: Package and release to Wago
+        uses: BigWigsMods/packager@v2

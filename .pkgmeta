@@ -1,0 +1,9 @@
+# BigWigs packager config. The addon files live at the repo root, so package
+# them into a folder named "TalentMate" and leave repo-only files out of the zip.
+# Wago knows which project to upload to from the "## X-Wago-ID:" line in the .toc.
+package-as: TalentMate
+
+ignore:
+  - README.md
+  - .pkgmeta
+  - .github
